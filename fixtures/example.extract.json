@@ -1,0 +1,262 @@
+{
+ "facts": [
+  {
+   "type": "demographic",
+   "value": "32-year-old woman",
+   "status": "present",
+   "source_quote": "32 yo woman"
+  },
+  {
+   "type": "history",
+   "value": "Third emergency department visit in four months for severe abdominal pain",
+   "status": "present",
+   "source_quote": "this is her third ER visit in four months for really bad belly pain."
+  },
+  {
+   "type": "symptom",
+   "value": "Severe diffuse abdominal pain, not localized to one area",
+   "status": "present",
+   "source_quote": "Pain is all over, not in one spot"
+  },
+  {
+   "type": "symptom",
+   "value": "Recurrent attacks of abdominal pain lasting several days",
+   "status": "present",
+   "source_quote": "comes in attacks that last days"
+  },
+  {
+   "type": "symptom",
+   "value": "Vomiting during attacks",
+   "status": "present",
+   "source_quote": "with vomiting"
+  },
+  {
+   "type": "symptom",
+   "value": "No bowel movement for almost a week during each attack",
+   "status": "present",
+   "source_quote": "no bowel movement for almost a week each time."
+  },
+  {
+   "type": "imaging",
+   "value": "Two abdominal and pelvic CT scans were read as normal",
+   "status": "present",
+   "source_quote": "CT abdomen and pelvis done twice, both read as normal"
+  },
+  {
+   "type": "imaging",
+   "value": "Appendix appeared normal on imaging",
+   "status": "present",
+   "source_quote": "appendix fine"
+  },
+  {
+   "type": "lab",
+   "value": "Lipase was normal",
+   "status": "present",
+   "source_quote": "lipase normal."
+  },
+  {
+   "type": "history",
+   "value": "Laparoscopy at an outside hospital the previous year found no cause",
+   "status": "present",
+   "source_quote": "She had a laparoscopy at an outside hospital last year that found nothing."
+  },
+  {
+   "type": "sign",
+   "value": "Blood pressure rises to approximately 170/105 during attacks",
+   "status": "present",
+   "source_quote": "During the attacks her blood pressure shoots up to around 170/105"
+  },
+  {
+   "type": "sign",
+   "value": "Heart rate rises to the 120s during attacks",
+   "status": "present",
+   "source_quote": "heart rate is in the 120s"
+  },
+  {
+   "type": "sign",
+   "value": "Blood pressure and heart rate are normal between attacks",
+   "status": "present",
+   "source_quote": "both normal between attacks."
+  },
+  {
+   "type": "lab",
+   "value": "Serum sodium was 124 during the current admission",
+   "status": "present",
+   "source_quote": "Sodium was 124 this admission"
+  },
+  {
+   "type": "lab",
+   "value": "Serum sodium was 127 during the previous admission",
+   "status": "present",
+   "source_quote": "and 127 last time"
+  },
+  {
+   "type": "history",
+   "value": "Cause of the recurrent low sodium has not been determined",
+   "status": "present",
+   "source_quote": "nobody figured out why."
+  },
+  {
+   "type": "symptom",
+   "value": "Confusion during severe episodes, reported by her partner",
+   "status": "present",
+   "source_quote": "Her partner says that during the bad episodes she gets confused"
+  },
+  {
+   "type": "symptom",
+   "value": "Agitation during severe episodes, reported by her partner",
+   "status": "present",
+   "source_quote": "and agitated"
+  },
+  {
+   "type": "symptom",
+   "value": "Visual hallucinations on one night during an episode",
+   "status": "present",
+   "source_quote": "one night she was seeing things that were not there"
+  },
+  {
+   "type": "history",
+   "value": "Returns completely to baseline after episodes",
+   "status": "present",
+   "source_quote": "and then she is totally back to herself afterwards."
+  },
+  {
+   "type": "symptom",
+   "value": "Leg weakness since the current episode began",
+   "status": "present",
+   "source_quote": "She says her legs have felt weak"
+  },
+  {
+   "type": "symptom",
+   "value": "Leg tingling since the current episode began",
+   "status": "present",
+   "source_quote": "and tingly since this episode started."
+  },
+  {
+   "type": "sign",
+   "value": "Urine appeared dark, tea-colored after standing in the cup for a while",
+   "status": "present",
+   "source_quote": "A nurse mentioned her urine looked dark, kind of tea colored, after it had been sitting in the cup for a while."
+  },
+  {
+   "type": "medication",
+   "value": "Current attack began a few days after starting a new oral contraceptive pill",
+   "status": "present",
+   "source_quote": "This attack started a few days after she began a new birth control pill"
+  },
+  {
+   "type": "history",
+   "value": "Crash diet in preparation for a wedding before the current attack",
+   "status": "present",
+   "source_quote": "and she had been on a crash diet for a wedding."
+  },
+  {
+   "type": "history",
+   "value": "Previous attack followed a course of sulfa antibiotics",
+   "status": "present",
+   "source_quote": "The one before came after a course of sulfa antibiotics"
+  },
+  {
+   "type": "history",
+   "value": "Sulfa antibiotics were taken for a bladder infection",
+   "status": "present",
+   "source_quote": "for a bladder infection."
+  },
+  {
+   "type": "history",
+   "value": "Left ankle sprain while playing volleyball two months ago; it healed without ongoing problems",
+   "status": "present",
+   "source_quote": "sprained her left ankle playing volleyball two months ago, healed fine."
+  },
+  {
+   "type": "history",
+   "value": "Seasonal allergies",
+   "status": "present",
+   "source_quote": "Seasonal allergies"
+  },
+  {
+   "type": "medication",
+   "value": "Takes loratadine in the spring",
+   "status": "present",
+   "source_quote": "takes loratadine in the spring."
+  },
+  {
+   "type": "symptom",
+   "value": "Fever is absent",
+   "status": "absent",
+   "source_quote": "No fever."
+  },
+  {
+   "type": "lab",
+   "value": "Pregnancy test was negative",
+   "status": "present",
+   "source_quote": "Pregnancy test negative."
+  },
+  {
+   "type": "history",
+   "value": "Family history is unknown because she was adopted",
+   "status": "unknown",
+   "source_quote": "She was adopted so family history is unknown."
+  },
+  {
+   "type": "history",
+   "value": "At one hospital, her symptoms were considered probably due to anxiety",
+   "status": "present",
+   "source_quote": "At one hospital she was told it was probably anxiety"
+  },
+  {
+   "type": "history",
+   "value": "A drug-seeking label was entered in the chart at another hospital",
+   "status": "present",
+   "source_quote": "and at another someone wrote drug seeking in the chart."
+  },
+  {
+   "type": "symptom",
+   "value": "Abdominal pain is diffuse rather than focal",
+   "status": "present",
+   "source_quote": "not in one spot"
+  }
+ ],
+ "clinical_rewrite": "A 32-year-old woman presents for her third emergency department visit in four months for severe, diffuse, episodic abdominal pain lasting several days, with vomiting and nearly a week without a bowel movement during each attack. Two abdominal and pelvic CT scans were read as normal, with a normal-appearing appendix, and lipase was normal. Laparoscopy at an outside hospital last year found no cause. During attacks, blood pressure rises to approximately 170/105 and heart rate to the 120s; both are normal between attacks. Serum sodium was 124 during this admission and 127 during the previous admission, with no cause determined. Her partner reports confusion and agitation during severe episodes and visual hallucinations on one night; she returns completely to baseline afterward. Since the current episode began, she has had leg weakness and tingling. A nurse noted that her urine looked dark, like tea, after standing in the cup for a while. The current attack began a few days after she started a new birth control pill, and she had been following a crash diet for a wedding. The prior attack followed a course of sulfa antibiotics for a bladder infection. She sprained her left ankle playing volleyball two months ago, and it healed without problems. She has seasonal allergies and takes loratadine in the spring. She has no fever; pregnancy testing was negative. She was adopted, so family history is unknown. At one hospital she was told the symptoms were probably anxiety; at another, a clinician documented \u201cdrug seeking\u201d in the chart.",
+ "candidates": [
+  {
+   "diagnosis": "Acute intermittent porphyria",
+   "key_facts": [
+    "Recurrent severe diffuse abdominal pain with vomiting and constipation, with normal abdominal imaging and prior laparoscopy.",
+    "Episodic hypertension and tachycardia, confusion, agitation, visual hallucinations, and leg weakness and tingling.",
+    "Hyponatremia during multiple attacks and urine that darkened after standing.",
+    "Attacks followed by a new birth control pill, crash dieting, and sulfa antibiotic exposure."
+   ]
+  },
+  {
+   "diagnosis": "Other acute hepatic porphyria",
+   "key_facts": [
+    "Recurrent severe abdominal pain with autonomic changes, neuropsychiatric symptoms, limb weakness and tingling, hyponatremia, and darkening urine.",
+    "Possible provoking exposures include hormonal medication, crash dieting, and sulfa antibiotics."
+   ]
+  },
+  {
+   "diagnosis": "Lead poisoning",
+   "key_facts": [
+    "Recurrent abdominal pain and constipation with neurologic symptoms.",
+    "No exposure history or supporting laboratory findings are provided."
+   ]
+  },
+  {
+   "diagnosis": "Pheochromocytoma",
+   "key_facts": [
+    "Episodic hypertension and tachycardia during attacks.",
+    "Does not readily account for the full pattern of recurrent abdominal symptoms, hyponatremia, dark urine, and limb symptoms."
+   ]
+  },
+  {
+   "diagnosis": "Guillain-Barr\u00e9 syndrome",
+   "key_facts": [
+    "Leg weakness and tingling are reported during the current episode.",
+    "Recurrent attacks of abdominal pain with episodic hypertension, confusion, and hyponatremia are not explained by this alone."
+   ]
+  }
+ ],
+ "urgent_findings": true,
+ "looks_routine": false
+}

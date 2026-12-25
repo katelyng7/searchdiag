@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLook</title>
+<style>
+  /* Light theme, system fonts, nothing loaded from outside this file. */
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; } /* so no class below can un-hide a hidden element */
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c2430; background: #f5f6f8; }
+  body { overflow-wrap: anywhere; } /* a very long word breaks instead of making the page wider than the screen */
+  header, main, footer { max-width: 58rem; margin: 0 auto; padding: .75rem 1rem; }
+  h1 { margin: 0; font-size: 1.8rem; }
+  header p { margin: 0; color: #4a5565; }
+  h2 { margin: 1.5rem 0 .5rem; font-size: 1.25rem; }
+  h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+  h4 { margin: .9rem 0 .2rem; font-size: .95rem; }
+  ul { margin: .2rem 0; padding-left: 1.2rem; }
+  a { color: #0b57a4; }
+  label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
+  textarea { display: block; width: 100%; padding: .6rem; font: inherit; border: 1px solid #8f99a8; border-radius: 6px; resize: vertical; }
+  button { font: inherit; padding: .35rem .9rem; color: inherit; background: #fff; border: 1px solid #8f99a8; border-radius: 6px; cursor: pointer; }
+  button.primary { color: #fff; background: #0b57a4; border-color: #0b57a4; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .5rem 0; }
+  .small { font-size: .85rem; color: #5a6472; }
+  .empty { margin: .2rem 0; color: #5a6472; }
+  .big { font-size: 1.1rem; font-weight: 600; }
+
+  /* Message boxes share one shape; the colour says what kind of message it is. */
+  .box { margin: .7rem 0; padding: .6rem .9rem; background: #fff; border: 1px solid #c5ccd6; border-left-width: 5px; border-radius: 6px; }
+  .box p, .box h2 { margin: .15rem 0; }
+  .notice, .warn { background: #fff7db; border-color: #b58900; }
+  .error, .urgent { background: #fdecea; border-color: #b3261e; }
+  .info, .busy { background: #eaf2fb; border-color: #0b57a4; }
+  .busy::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .5em; vertical-align: -.1em;
+    border: 2px solid #0b57a4; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* One card per candidate diagnosis. */
+  .card { margin: .9rem 0; padding: 1rem; background: #fff; border: 1px solid #c5ccd6; border-radius: 8px; }
+  .badge { display: inline-block; margin: 0 .35rem .5rem 0; padding: .05rem .6rem; font-size: .82rem; background: #eef1f5; border: 1px solid #8f99a8; border-radius: 999px; }
+  .badge.supported { color: #14532d; background: #e6f4ea; border-color: #1e7a3c; }
+  .badge.nocase { color: #8c1d18; background: #fdecea; border-color: #b3261e; font-size: .9rem; font-weight: 700; }
+  /* "Support" and "argue against" are two equal grid columns with identical styling, on purpose. */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .cols > div { padding: 0 .8rem .5rem; background: #f8f9fb; border: 1px solid #c5ccd6; border-radius: 6px; }
+  blockquote { margin: .3rem 0; padding: .15rem .8rem; color: #333d4a; border-left: 3px solid #8f99a8; font-style: italic; }
+  .case { padding: .5rem 0; border-top: 1px solid #e0e4ea; }
+  .case p { margin: .2rem 0; }
+  .panel { max-height: 20rem; overflow: auto; padding: .6rem; background: #f8f9fb; border: 1px solid #c5ccd6; border-radius: 6px; }
+  pre { margin: 0; white-space: pre-wrap; font: inherit; }
+  mark { background: #ffe45c; }
+  .facts strong { text-transform: capitalize; }
+  .chip { display: inline-block; margin: 0 .3rem .3rem 0; padding: .05rem .5rem; background: #fff; border: 1px solid #c5ccd6; border-radius: 6px; }
+  footer { margin-top: 2rem; font-size: .85rem; color: #5a6472; border-top: 1px solid #d5dae2; }
+  @media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SecondLook</h1>
+  <p>A second-opinion search engine for hard medical cases.</p>
+</header>
+
+<main>
+  <!-- Always on screen and cannot be dismissed: the identifier check can miss things, so the notice stays. -->
+  <div class="box notice">
+    <p><strong>Research tool. Not cleared for care decisions.</strong></p>
+    <p>Do not enter identifiable patient information (names, birth dates, phone numbers, emails, addresses, record numbers).</p>
+    <p>Your text is not stored. It is sent to a third-party LLM API (OpenAI) to be processed.</p>
+  </div>
+
+  <label for="story">Patient story (free text)</label>
+  <textarea id="story" maxlength="8000" rows="9" placeholder="Paste the story as it was told. Messy wording is fine."></textarea>
+  <div class="row">
+    <button id="example" type="button">Load example</button>
+    <button id="search" type="button" class="primary">Search</button>
+    <span id="count" class="small"></span>
+  </div>
+  <div class="row">
+    <label class="small"><input type="checkbox" id="propose"> Also let the LLM propose diagnoses and look each one up (off by default; the example needs it)</label>
+  </div>
+
+  <div id="status" class="box" role="status" hidden></div>
+  <div id="results"></div>
+</main>
+
+<footer>
+  <span id="version"></span>Case data: PMC-Patients, CC BY-NC-SA 4.0, non-commercial use.
+</footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const story = $("story"), searchBtn = $("search"), statusBox = $("status"), results = $("results");
+
+// ---------- small helpers ----------
+// Make an element. Text always goes in through textContent, so API data is never parsed as HTML.
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+// A URL from the API may become a link only if it starts with https://.
+const isHttps = (url) => typeof url === "string" && url.startsWith("https://");
+
+function link(text, url) {
+  if (!isHttps(url)) return el("span", "", text); // not a safe URL: show plain text instead
+  const a = el("a", "", text);
+  a.href = url; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+// A heading plus a bullet list. An empty list says "None recorded" instead of disappearing.
+function listBlock(title, items) {
+  const box = el("div"), ul = el("ul");
+  for (const item of items) ul.append(el("li", "", item));
+  box.append(el("h4", "", title), items.length ? ul : el("p", "empty", "None recorded"));
+  return box;
+}
+
+function showStatus(text, kind) {
+  statusBox.textContent = text;
+  statusBox.className = "box " + kind;
+  statusBox.hidden = !text;
+}
+
+function updateCount() {
+  $("count").textContent = story.value.length + " / " + story.maxLength + " characters";
+}
+
+// ---------- talking to the backend ----------
+// FastAPI puts the error text in "detail": a string, or a list of {msg} for validation errors.
+async function errorText(res) {
+  let detail = "";
+  try { detail = (await res.json()).detail; } catch (e) { /* body was not JSON: use the fallback below */ }
+  if (Array.isArray(detail)) detail = detail.map((d) => d && d.msg).join("; ");
+  return typeof detail === "string" && detail ? detail : "Request failed (HTTP " + res.status + ").";
+}
+
+async function loadExample() {
+  try {
+    const res = await fetch("/example");
+    if (!res.ok) throw new Error(await errorText(res));
+    story.value = (await res.text()).slice(0, story.maxLength); // maxlength only limits typing, not code
+    updateCount();
+    if (!searchBtn.disabled) showStatus("", ""); // clear an old error, but never the message of a running search
+  } catch (err) {
+    showStatus("Could not load the example: " + err.message, "error");
+  }
+}
+
+async function search() {
+  if (!story.value.trim()) return showStatus("Paste a patient story first.", "error");
+  searchBtn.disabled = true;
+  results.replaceChildren();
+  showStatus("Searching published cases… This can take up to a minute.", "busy");
+  try {
+    const res = await fetch("/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      // unticked sends nothing, so the server's own default applies
+      body: JSON.stringify($("propose").checked ? { story: story.value, propose: true } : { story: story.value }),
+    });
+    if (!res.ok) throw new Error(await errorText(res));
+    render(await res.json());
+    showStatus("", "");
+  } catch (err) {
+    showStatus("Search failed: " + err.message, "error");
+  } finally {
+    searchBtn.disabled = false;
+  }
+}
+
+// ---------- drawing the response ----------
+function render(data) {
+  results.replaceChildren();
+  $("version").textContent = data.model_version ? "Model version: " + data.model_version + ". " : "";
+
+  // Identifiers found: explain, list them, and draw no results at all.
+  if (data.status === "identifiers_found") {
+    const box = el("div", "box error"), ul = el("ul");
+    for (const id of data.identifiers || []) ul.append(el("li", "", (id.type || "identifier") + ": " + (id.text || "")));
+    box.append(el("p", "big", data.message || "Possible identifiable information was found in the story."), ul,
+      el("p", "", "No results are shown. Remove these details from the story, then search again."));
+    results.append(box);
+    return;
+  }
+
+  // Banners inform. They never hide results.
+  const banners = data.banners || [];
+  for (const b of banners) {
+    let text = "";
+    if (b === "urgent_findings") text = "This story includes findings that may need urgent evaluation.";
+    if (b === "looks_routine") text = "This story may fit a common condition. The search ran anyway, because rare diseases often resemble common ones.";
+    if (b === "llm_mocked") text = data.message || "The LLM steps were mocked for this response.";
+    if (text) results.append(el("div", b === "urgent_findings" ? "box urgent" : "box info", text));
+  }
+  // One notice, not two: the backend's note says "no close match" and why. The llm_mocked banner may already have shown it.
+  const shown = banners.includes("llm_mocked");
+  if (data.status === "no_close_match") results.append(el("div", "box warn", shown || !data.message ? "No close match found in this index." : data.message));
+  else if (data.message && !shown) results.append(el("div", "box info", data.message));
+
+  results.append(el("h2", "", "Possible diagnoses to consider"));
+  const candidates = data.candidates || [];
+  if (!candidates.length) results.append(el("p", "empty", "No candidates were returned for this story."));
+  for (const c of candidates) results.append(renderCandidate(c)); // backend order, no numbering: order is not a likelihood
+
+  const similar = data.similar_cases || [];
+  if (similar.length) results.append(renderSimilar(similar));
+  results.append(el("p", "small", "Published cases lean toward rare and dramatic presentations. The number of matched cases is not a probability."));
+
+  const facts = data.facts || [];
+  if (facts.length) results.append(renderFacts(facts));
+  if (data.referral_summary) results.append(renderReferral(data.referral_summary));
+}
+
+function renderCandidate(c) {
+  const card = el("section", "card"), badges = el("div"), cols = el("div", "cols");
+  for (const f of c.found_by || []) {
+    if (f === "similar_patients") badges.append(el("span", "badge", "found via similar patients"));
+    if (f === "proposed") badges.append(el("span", "badge", "proposed by the LLM"));
+  }
+  // Only an explicit "supported" counts. Anything else is shown as unsupported, so support is never implied by accident.
+  badges.append(c.evidence === "supported"
+    ? el("span", "badge supported", "supported by published cases")
+    : el("span", "badge nocase", "No supporting case found in this index"));
+  // Anchoring guard: both columns come from the same function, and "against" is always drawn, even when empty.
+  cols.append(listBlock("Details that support", c.supporting || []), listBlock("Details that argue against", c.against || []));
+  card.append(el("h3", "", c.diagnosis), badges, cols);
+
+  card.append(el("h4", "", "Test that confirmed it in these cases"));
+  const tests = c.confirming_tests || [];
+  if (!tests.length) card.append(el("p", "empty", "None recorded"));
+  for (const t of tests) {
+    const item = el("div");
+    item.append(el("strong", "", t.test));
+    if (t.source) item.append(" (source: ", link(t.source, t.url), ")");
+    if (t.quote) item.append(el("blockquote", "", t.quote));
+    card.append(item);
+  }
+
+  card.append(listBlock("What to ask or check next", c.next_questions || []));
+
+  card.append(el("h4", "", "Published cases"));
+  const cases = c.cases || [];
+  if (!cases.length) card.append(el("p", "empty", "No supporting case found in this index."));
+  for (const k of cases) card.append(renderCase(k));
+  return card;
+}
+
+// Title line used by both cited cases and similar cases.
+function caseTitle(k) {
+  const p = el("p");
+  p.append(link(k.title || k.pmcid || "Untitled case", k.url), " ", el("span", "small", k.pmcid));
+  return p;
+}
+
+function renderCase(k) {
+  const box = el("div", "case"), actions = el("p", "row"), panel = el("div", "panel");
+  const btn = el("button", "", "Show passage in case text");
+  btn.onclick = () => togglePassage(k, btn, panel);
+  panel.hidden = true;
+  actions.append(btn);
+  if (isHttps(k.url)) actions.append(link("Open source", sourceUrl(k.url, k.quote)));
+  box.append(caseTitle(k));
+  if (k.quote) box.append(el("blockquote", "", k.quote));
+  box.append(actions, panel);
+  return box;
+}
+
+// Adds a text fragment (#:~:text=...) so the browser scrolls to and highlights the quote on the source page.
+function sourceUrl(url, quote) {
+  const words = (quote || "").trim().split(/\s+/).slice(0, 8).join(" "); // first 8 words are enough to find it
+  if (!words) return url;
+  // encodeURIComponent leaves "-" alone, but "-" is syntax inside a text fragment, so encode it too.
+  return url.split("#")[0] + "#:~:text=" + encodeURIComponent(words).replace(/-/g, "%2D");
+}
+
+// A click opens the panel and fetches the full case text. The next click closes it.
+async function togglePassage(k, btn, panel) {
+  panel.hidden = !panel.hidden;
+  btn.textContent = panel.hidden ? "Show passage in case text" : "Hide case text";
+  if (panel.hidden) return;
+  panel.textContent = "Loading case text…";
+  try {
+    const res = await fetch("/case/" + encodeURIComponent(k.uid));
+    if (!res.ok) throw new Error(await errorText(res));
+    fillPanel(panel, (await res.json()).text || "", k.quote || "");
+  } catch (err) {
+    panel.textContent = "Could not load the case text: " + err.message;
+  }
+}
+
+// Puts the case text in the panel as three text pieces: before the quote, the quote in <mark>, after it.
+function fillPanel(panel, text, quote) {
+  const pre = el("pre"), mark = el("mark", "", quote);
+  const at = quote ? text.indexOf(quote) : -1;
+  panel.replaceChildren(pre);
+  if (at < 0) {
+    pre.textContent = text;
+    panel.prepend(el("p", "small", "The quoted passage could not be located, so the text is shown without a highlight."));
+    return;
+  }
+  pre.append(text.slice(0, at), mark, text.slice(at + quote.length));
+  mark.scrollIntoView({ block: "center" });
+}
+
+function renderSimilar(cases) {
+  const box = el("section");
+  box.append(el("h2", "", "Similar published cases (not checked by the LLM)"));
+  for (const k of cases) {
+    const item = el("div", "case");
+    item.append(caseTitle(k), el("p", "", k.snippet));
+    box.append(item);
+  }
+  return box;
+}
+
+function renderFacts(facts) {
+  const box = el("section");
+  box.append(el("h2", "", "Facts the system extracted"));
+  // A fact without a clear present/absent status is grouped as unknown instead of being dropped.
+  const statusOf = (f) => (f.status === "present" || f.status === "absent" ? f.status : "unknown");
+  for (const status of ["present", "absent", "unknown"]) {
+    const group = facts.filter((f) => statusOf(f) === status);
+    if (!group.length) continue;
+    const row = el("p", "facts");
+    row.append(el("strong", "", status + ": "));
+    for (const f of group) {
+      const chip = el("span", "chip", f.value);
+      if (f.source_quote) chip.append(" ", el("span", "small", "“" + f.source_quote + "”"));
+      row.append(chip, " ");
+    }
+    box.append(row);
+  }
+  return box;
+}
+
+function renderReferral(text) {
+  const box = el("section", "box"), head = el("div", "row"), btn = el("button", "", "Copy");
+  btn.onclick = async () => {
+    // The clipboard API only exists on https or localhost, so a failure is reported instead of ignored.
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    catch (e) { btn.textContent = "Copy failed: select the text instead"; }
+  };
+  head.append(el("h2", "", "Referral summary"), btn);
+  box.append(head, el("pre", "", text));
+  return box;
+}
+
+// ---------- wiring ----------
+story.addEventListener("input", updateCount);
+$("example").addEventListener("click", loadExample);
+searchBtn.addEventListener("click", search);
+updateCount();
+</script>
+</body>
+</html>

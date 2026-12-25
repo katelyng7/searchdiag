@@ -1,0 +1,644 @@
+{
+ "date": "2026-12-25",
+ "model_version": "10000 PMC-Patients cases | BAAI/bge-small-en-v1.5 | gpt-6-luna + gpt-5.4-mini",
+ "summary": {
+  "queries": 20,
+  "diagnosis_recall_at_5_llm_alone": 0.85,
+  "diagnosis_recall_at_5_full_system": 0.85,
+  "right_diagnosis_shown_with_a_supporting_case": 0.65,
+  "citation_validity_before_validator": 0.9370629370629371,
+  "quotes_checked": 143,
+  "quotes_removed_by_validator": 9,
+  "evidence_rate": 0.46808510638297873,
+  "route_contribution_of_right_diagnoses": {
+   "similar_patients_only": 1,
+   "proposed_only": 10,
+   "both": 6
+  },
+  "retrieval_only_case_hit_at_10": {
+   "dense_raw_story": 0.45,
+   "bm25_raw_story": 0.5,
+   "fused_raw_story": 0.45
+  }
+ },
+ "rows": [
+  {
+   "uid": "5139698-1",
+   "diagnosis": "celiac disease",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Plummer-Vinson syndrome",
+    "Celiac disease",
+    "Iron deficiency anemia due to occult gastrointestinal blood loss",
+    "Esophageal web causing mechanical dysphagia"
+   ],
+   "full_system_top5": [
+    "Plummer-Vinson syndrome",
+    "Celiac disease",
+    "Esophageal web causing mechanical dysphagia",
+    "Iron deficiency anemia due to occult gastrointestinal blood loss"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": false,
+   "candidates_shown": 4,
+   "candidates_supported": 1,
+   "quotes_checked": 3,
+   "quotes_removed": 1
+  },
+  {
+   "uid": "6484497-1",
+   "diagnosis": "takotsubo cardiomyopathy",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Takotsubo syndrome",
+    "Acute myocardial infarction with nonobstructive coronary arteries",
+    "Acute myocarditis",
+    "Coronary vasospasm",
+    "Non-ST-elevation myocardial infarction due to obstructive coronary artery disease"
+   ],
+   "full_system_top5": [
+    "Takotsubo syndrome",
+    "Acute myocardial infarction with nonobstructive coronary arteries",
+    "Flecainide-associated QT prolongation",
+    "Acute myocarditis",
+    "Coronary vasospasm"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": true,
+   "candidates_shown": 6,
+   "candidates_supported": 1,
+   "quotes_checked": 6,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "2740043-1",
+   "diagnosis": "Behcet disease",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Neuro-Beh\u00e7et disease",
+    "Beh\u00e7et disease with ocular involvement",
+    "Raised intracranial pressure with papilledema",
+    "Optic nerve or perichiasmal inflammatory lesion"
+   ],
+   "full_system_top5": [
+    "Neuro-Beh\u00e7et disease",
+    "Optic nerve or perichiasmal inflammatory lesion",
+    "Beh\u00e7et disease with ocular involvement",
+    "Raised intracranial pressure with papilledema"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 4,
+   "candidates_supported": 2,
+   "quotes_checked": 9,
+   "quotes_removed": 1
+  },
+  {
+   "uid": "4496870-1",
+   "diagnosis": "amyloidosis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Superficial siderosis of the central nervous system secondary to a spinal arteriovenous malformation",
+    "Vascular dementia",
+    "Alzheimer disease"
+   ],
+   "full_system_top5": [
+    "Superficial siderosis of the central nervous system secondary to a spinal arteriovenous malformation",
+    "Vascular dementia",
+    "Alzheimer disease"
+   ],
+   "llm_alone_hit": false,
+   "full_system_hit": false,
+   "right_found_by": [],
+   "right_evidence": "",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": false,
+   "candidates_shown": 3,
+   "candidates_supported": 2,
+   "quotes_checked": 3,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "1236943-1",
+   "diagnosis": "infective endocarditis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Infective endocarditis involving the Eustachian valve and tricuspid valve",
+    "Right-sided infective endocarditis",
+    "Eustachian valve endocarditis",
+    "Nonbacterial thrombotic endocarditis"
+   ],
+   "full_system_top5": [
+    "Infective endocarditis involving the Eustachian valve and tricuspid valve",
+    "Right-sided infective endocarditis",
+    "Tricuspid valve infective endocarditis",
+    "Eustachian valve endocarditis",
+    "Nonbacterial thrombotic endocarditis"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "no_case_found",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 5,
+   "candidates_supported": 2,
+   "quotes_checked": 8,
+   "quotes_removed": 2
+  },
+  {
+   "uid": "4815947-1",
+   "diagnosis": "multiple myeloma",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Immunoglobulin D kappa plasma cell myeloma",
+    "Smoldering multiple myeloma",
+    "Chronic myelomonocytic leukemia",
+    "Myelodysplastic syndrome",
+    "Chronic myeloid leukemia"
+   ],
+   "full_system_top5": [
+    "Concurrent plasma cell myeloma and chronic myeloid leukemia",
+    "Smoldering multiple myeloma",
+    "Chronic myeloid leukemia",
+    "Immunoglobulin D kappa plasma cell myeloma",
+    "Chronic myelomonocytic leukemia"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 6,
+   "candidates_supported": 5,
+   "quotes_checked": 16,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "3364643-1",
+   "diagnosis": "Gaucher disease",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Hypersplenism",
+    "Immune thrombocytopenia",
+    "Lymphoma",
+    "Hairy cell leukemia",
+    "Gaucher disease"
+   ],
+   "full_system_top5": [
+    "Hypersplenism",
+    "Gaucher disease",
+    "Hairy cell leukemia",
+    "Immune thrombocytopenia",
+    "Lymphoma"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 5,
+   "candidates_supported": 2,
+   "quotes_checked": 3,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "7537674-1",
+   "diagnosis": "Cushing syndrome",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Cushing syndrome due to an adrenal cortical adenoma",
+    "Primary bilateral macronodular adrenal hyperplasia causing cortisol excess",
+    "Primary pigmented nodular adrenocortical disease",
+    "Ectopic adrenocorticotropic hormone syndrome",
+    "Pheochromocytoma"
+   ],
+   "full_system_top5": [
+    "Cushing syndrome due to an adrenal cortical adenoma",
+    "Primary bilateral macronodular adrenal hyperplasia causing cortisol excess",
+    "Primary pigmented nodular adrenocortical disease",
+    "Ectopic adrenocorticotropic hormone syndrome",
+    "Pheochromocytoma"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 5,
+   "candidates_supported": 3,
+   "quotes_checked": 6,
+   "quotes_removed": 1
+  },
+  {
+   "uid": "4228392-1",
+   "diagnosis": "malaria",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Malaria",
+    "Dengue",
+    "Leptospirosis",
+    "Acute viral hepatitis",
+    "Enteric fever"
+   ],
+   "full_system_top5": [
+    "Malaria",
+    "Acute viral hepatitis",
+    "Leptospirosis",
+    "Enteric fever",
+    "Dengue"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": true,
+   "candidates_shown": 5,
+   "candidates_supported": 3,
+   "quotes_checked": 12,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "8559656-1",
+   "diagnosis": "antiphospholipid syndrome",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Disseminated intravascular coagulation",
+    "Antiphospholipid syndrome",
+    "Catastrophic antiphospholipid syndrome",
+    "Paradoxical embolism through an intracardiac shunt"
+   ],
+   "full_system_top5": [
+    "Catastrophic antiphospholipid syndrome",
+    "Disseminated intravascular coagulation",
+    "Antiphospholipid syndrome",
+    "Paradoxical embolism through an intracardiac shunt"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 4,
+   "candidates_supported": 4,
+   "quotes_checked": 14,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "8241240-1",
+   "diagnosis": "leptospirosis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Leptospirosis",
+    "Septic arthritis of the right hip",
+    "Tuberculous arthritis of the right hip",
+    "Acute viral hepatitis with extrahepatic inflammatory arthritis",
+    "Drug-induced liver injury"
+   ],
+   "full_system_top5": [
+    "Leptospirosis",
+    "Septic arthritis of the right hip",
+    "Drug-induced liver injury",
+    "Acute viral hepatitis with extrahepatic inflammatory arthritis",
+    "Tuberculous arthritis of the right hip"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 5,
+   "candidates_supported": 1,
+   "quotes_checked": 2,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "4820557-1",
+   "diagnosis": "anti-NMDA receptor encephalitis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Autoimmune encephalitis",
+    "Anti-N-methyl-D-aspartate receptor encephalitis",
+    "Neurodegeneration with brain iron accumulation",
+    "Wilson disease",
+    "Niemann-Pick disease type C"
+   ],
+   "full_system_top5": [
+    "Wilson disease",
+    "Neurodegeneration with brain iron accumulation",
+    "Anti-N-methyl-D-aspartate receptor encephalitis",
+    "Autoimmune encephalitis",
+    "Niemann-Pick disease type C"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 5,
+   "candidates_supported": 1,
+   "quotes_checked": 6,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "5791446-1",
+   "diagnosis": "brucellosis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Prostatic abscess",
+    "Acute bacterial prostatitis complicated by prostatic abscess",
+    "Brucellar prostatic abscess"
+   ],
+   "full_system_top5": [
+    "Prostatic abscess",
+    "Acute bacterial prostatitis complicated by prostatic abscess",
+    "Brucellar prostatic abscess"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "no_case_found",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 3,
+   "candidates_supported": 2,
+   "quotes_checked": 4,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "8044528-3",
+   "diagnosis": "IgG4-related disease",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Type 1 autoimmune pancreatitis (IgG4-related lymphoplasmacytic sclerosing pancreatitis)",
+    "Low-grade urothelial carcinoma",
+    "Postoperative intra-abdominal infection with abscess and sepsis",
+    "Postoperative pancreatic fistula",
+    "Heparin-induced thrombocytopenia with portal vein thrombosis"
+   ],
+   "full_system_top5": [
+    "Type 1 autoimmune pancreatitis (IgG4-related lymphoplasmacytic sclerosing pancreatitis)",
+    "Low-grade urothelial carcinoma",
+    "Heparin-induced thrombocytopenia with portal vein thrombosis",
+    "Postoperative chylothorax",
+    "Postoperative pancreatic fistula"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "no_case_found",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 6,
+   "candidates_supported": 2,
+   "quotes_checked": 8,
+   "quotes_removed": 3
+  },
+  {
+   "uid": "3808792-1",
+   "diagnosis": "Fabry disease",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Fabry disease with renal involvement",
+    "Focal segmental glomerulosclerosis",
+    "Fabry disease-associated nephropathy"
+   ],
+   "full_system_top5": [
+    "Fabry disease with renal involvement",
+    "Secondary focal segmental glomerulosclerosis due to Fabry disease",
+    "Fabry disease-associated nephropathy",
+    "Focal segmental glomerulosclerosis"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 4,
+   "candidates_supported": 3,
+   "quotes_checked": 3,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "5028856-1",
+   "diagnosis": "systemic lupus erythematosus",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Nephrotic syndrome",
+    "Membranous nephropathy",
+    "Minimal change disease",
+    "Focal segmental glomerulosclerosis",
+    "Renal amyloidosis"
+   ],
+   "full_system_top5": [
+    "Nephrotic syndrome",
+    "Membranous nephropathy",
+    "Secondary membranous nephropathy",
+    "AA amyloidosis",
+    "Focal segmental glomerulosclerosis"
+   ],
+   "llm_alone_hit": false,
+   "full_system_hit": false,
+   "right_found_by": [],
+   "right_evidence": "",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 6,
+   "candidates_supported": 4,
+   "quotes_checked": 14,
+   "quotes_removed": 1
+  },
+  {
+   "uid": "4374200-1",
+   "diagnosis": "Stevens-Johnson syndrome",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Toxic epidermal necrolysis",
+    "Stevens-Johnson syndrome/toxic epidermal necrolysis overlap",
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Acute generalized exanthematous pustulosis"
+   ],
+   "full_system_top5": [
+    "Toxic epidermal necrolysis",
+    "Stevens-Johnson syndrome/toxic epidermal necrolysis overlap",
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Acute generalized exanthematous pustulosis"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 4,
+   "candidates_supported": 1,
+   "quotes_checked": 6,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "8121373-1",
+   "diagnosis": "histoplasmosis",
+   "status": "no_close_match",
+   "llm_alone_top5": [
+    "Lobomycosis (lacaziosis)",
+    "Paracoccidioidomycosis",
+    "Sporotrichosis",
+    "Cutaneous histoplasmosis"
+   ],
+   "full_system_top5": [
+    "Lobomycosis (lacaziosis)",
+    "Sporotrichosis",
+    "Paracoccidioidomycosis",
+    "Cutaneous histoplasmosis"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "proposed"
+   ],
+   "right_evidence": "no_case_found",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": false,
+   "candidates_shown": 4,
+   "candidates_supported": 0,
+   "quotes_checked": 0,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "7713328-1",
+   "diagnosis": "Budd-Chiari syndrome",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Catheter-associated hepatic vein thrombosis causing Budd\u2013Chiari syndrome",
+    "Catheter-associated sepsis",
+    "Acute hepatic injury secondary to hepatic venous outflow obstruction",
+    "Acute catheter-associated thrombosis of the inferior vena cava",
+    "Disseminated intravascular coagulation"
+   ],
+   "full_system_top5": [
+    "Catheter-associated hepatic vein thrombosis causing Budd\u2013Chiari syndrome",
+    "Acute hepatic injury secondary to hepatic venous outflow obstruction",
+    "Acute catheter-associated thrombosis of the inferior vena cava",
+    "Catheter-associated sepsis",
+    "Disseminated intravascular coagulation"
+   ],
+   "llm_alone_hit": false,
+   "full_system_hit": false,
+   "right_found_by": [],
+   "right_evidence": "",
+   "dense_case_hit10": false,
+   "bm25_case_hit10": false,
+   "fused_case_hit10": false,
+   "candidates_shown": 5,
+   "candidates_supported": 1,
+   "quotes_checked": 2,
+   "quotes_removed": 0
+  },
+  {
+   "uid": "4803711-1",
+   "diagnosis": "hemophagocytic lymphohistiocytosis",
+   "status": "ok",
+   "llm_alone_top5": [
+    "Hemophagocytic lymphohistiocytosis",
+    "Lymphoma-associated hemophagocytic lymphohistiocytosis",
+    "Severe fever with thrombocytopenia syndrome",
+    "Acute viral infection with secondary hemophagocytic lymphohistiocytosis",
+    "Acute leukemia"
+   ],
+   "full_system_top5": [
+    "Hemophagocytic lymphohistiocytosis",
+    "Severe fever with thrombocytopenia syndrome",
+    "Lymphoma-associated hemophagocytic lymphohistiocytosis",
+    "Acute viral infection with secondary hemophagocytic lymphohistiocytosis",
+    "Acute leukemia"
+   ],
+   "llm_alone_hit": true,
+   "full_system_hit": true,
+   "right_found_by": [
+    "similar_patients",
+    "proposed"
+   ],
+   "right_evidence": "supported",
+   "dense_case_hit10": true,
+   "bm25_case_hit10": true,
+   "fused_case_hit10": true,
+   "candidates_shown": 5,
+   "candidates_supported": 4,
+   "quotes_checked": 18,
+   "quotes_removed": 0
+  }
+ ]
+}

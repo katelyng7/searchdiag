@@ -1,0 +1,8 @@
+.env
+.venv/
+data/
+eval/queries.jsonl
+__pycache__/
+*.pyc
+.DS_Store
+models/

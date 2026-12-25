@@ -1,0 +1,32 @@
+{
+ "candidates": [
+  {
+   "diagnosis": "Acute intermittent porphyria (acute hepatic porphyria)",
+   "proposed_id": "",
+   "supporting": [
+    "Recurrent severe diffuse abdominal pain with vomiting and constipation, with repeated normal CT scans and an unrevealing laparoscopy.",
+    "Neuropsychiatric symptoms during attacks: confusion, agitation, and visual hallucinations with return to baseline afterward.",
+    "Autonomic instability during attacks with marked hypertension and tachycardia that normalize between episodes.",
+    "Hyponatremia during attacks (Na 124 and 127) without another explanation.",
+    "Peripheral neurologic symptoms with leg weakness and tingling.",
+    "Dark tea-colored urine noted during an attack.",
+    "Clear triggers known for acute porphyria: a new birth control pill, a crash diet/fasting, and prior sulfa antibiotic exposure."
+   ],
+   "against": [
+    "No confirmed prior porphyria diagnosis or family history, though family history is unavailable because she was adopted.",
+    "The story does not mention classic photosensitivity or blistering skin lesions, which are absent in acute intermittent porphyria but would matter for other porphyrias.",
+    "No objective urine porphobilinogen or aminolevulinic acid result is provided yet.",
+    "No documented seizure, respiratory failure, or severe persistent motor neuropathy despite recurrent attacks."
+   ],
+   "next_questions": [
+    "Obtain a spot urine porphobilinogen and aminolevulinic acid level during an attack, ideally before large volumes of dextrose are given.",
+    "Check urine color change after standing and send urine porphyrin fractionation if PBG is elevated.",
+    "Ask about prior episodes of similar abdominal pain, neuropathic symptoms, red/brown urine, and any photosensitivity or blistering.",
+    "Review all medications and recent fasting states for porphyria triggers, including hormones, sulfonamides, barbiturates, and antiemetics.",
+    "Examine specifically for proximal weakness, sensory loss, and autonomic signs; consider neurologic testing if deficits persist.",
+    "If suspicion remains high, arrange porphyria genetic testing and counsel on trigger avoidance."
+   ],
+   "cases": []
+  }
+ ]
+}

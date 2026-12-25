@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLook: retrieval check</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; color: #1c2330; background: #f6f7f9; margin: 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  .notice { background: #fff8e1; border: 1px solid #e6cf7a; padding: 8px 12px; border-radius: 6px; }
+  .muted { color: #5b6472; }
+  table { border-collapse: collapse; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #d8dce3; padding: 4px 10px; text-align: right; }
+  th:nth-child(-n+3), td:nth-child(-n+3) { text-align: left; }
+  tr.tuned td { font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; height: 190px; font: inherit; padding: 8px; border: 1px solid #b9c0cc; border-radius: 6px; }
+  button, select { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #8a94a6; background: #fff; cursor: pointer; }
+  button.primary { background: #1f4fa3; color: #fff; border-color: #1f4fa3; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  .truth { background: #eaf2ff; border: 1px solid #b7cdf5; padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+  .column { background: #fff; border: 1px solid #d8dce3; border-radius: 6px; padding: 10px 14px; }
+  .column h3 { margin: 0 0 2px; font-size: 15px; }
+  ol { padding-left: 22px; margin: 8px 0 0; }
+  li { margin-bottom: 9px; }
+  li.same { background: #e6f6ea; outline: 1px solid #9ad3a8; border-radius: 4px; }
+  .tag { font-size: 12px; background: #1d7a39; color: #fff; border-radius: 3px; padding: 1px 6px; margin-left: 6px; }
+  .dx { font-size: 13px; color: #3d4757; }
+  .error { color: #a12020; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SecondLook: retrieval check</h1>
+  <p class="muted">Does a fine-tuned embedder find published patients with the same disease better than the base embedder? <a href="/">Back to the main app</a></p>
+  <p class="notice">Research demo. This page runs search only: no LLM is called and nothing leaves this machine. Do not enter real patient data. The results are published case reports to read, not a diagnosis.</p>
+
+  <h2>Measured results</h2>
+  <p class="muted" id="results-note">Loading the saved evaluation…</p>
+  <table id="results"></table>
+
+  <h2>Try it</h2>
+  <p class="muted">Load a held-out test case (its article was never in training or in the index), or type your own story. Every case in the index has had its diagnosis cut from the text, so a match has to come from the presentation. The first example was chosen because fine-tuning helps on it. "Next example" steps through all 150 test cases, including the ones where it does not help.</p>
+  <div class="row">
+    <button id="load">Load held-out example</button>
+    <button id="next">Next example</button>
+    <label>Version <select id="condition"><option value="clean">clean</option><option value="noisy">noisy (shuffled, with distractors)</option></select></label>
+  </div>
+  <div class="truth" id="truth" hidden></div>
+  <textarea id="story" placeholder="Patient presentation, without the diagnosis"></textarea>
+  <div class="row"><button class="primary" id="search">Search</button><span id="status" class="muted"></span></div>
+  <div class="columns" id="columns"></div>
+</main>
+<script>
+// Which held-out case "Load held-out example" opens first. Case 43 (Ludwig's angina, a diagnosis never seen in
+// training) was picked from eval/results/2026-12-25-retrieval-final.json as one where fine-tuning helps:
+// first same-diagnosis case at rank 1 for the fine-tuned model, 64 for the base model, 51 for BM25.
+const START = 42;
+const NAMES = { base: "Base embedder (bge-small-en-v1.5)", fine_tuned: "Fine-tuned embedder" };
+const $ = id => document.getElementById(id);
+let current = null, number = START;
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function getJson(url, options) {
+  const response = await fetch(url, options);
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.detail || response.statusText);
+  return body;
+}
+
+async function showResults() {
+  try {
+    const saved = await getJson("/retrieval/results");
+    const d = saved.data;
+    $("results-note").textContent = `From ${saved.file} (${saved.date}). Index: ${d.index_documents.toLocaleString()} cases with ${d.diagnoses.toLocaleString()} diagnoses. ` +
+      `A hit at k means a case with the same diagnosis, from a different article, is in the top k. "Unseen" diagnoses were never in training.`;
+    const table = $("results");
+    const head = el("tr");
+    ["Test set", "Condition", "System", "Queries", "hit@1", "hit@5", "hit@10", "MRR"].forEach(h => head.append(el("th", h)));
+    table.append(head);
+    for (const r of saved.rows) {
+      const row = el("tr", undefined, r.system.startsWith("ft-") ? "tuned" : "");
+      [r.set + " diagnoses", r.condition, r.system, r.n, r["hit@1"].toFixed(3), r["hit@5"].toFixed(3), r["hit@10"].toFixed(3), r.mrr.toFixed(3)]
+        .forEach(v => row.append(el("td", String(v))));
+      table.append(row);
+    }
+  } catch (error) { $("results-note").textContent = error.message; }
+}
+
+async function loadExample() {
+  $("status").textContent = "";
+  try {
+    current = await getJson("/retrieval/example/" + number);
+    $("story").value = current[$("condition").value];
+    const truth = $("truth");
+    truth.hidden = false;
+    truth.textContent = `Held-out case ${current.number + 1} of ${current.count}. Diagnosis from the article title: ${current.diagnosis} ` +
+      `(${current.set === "seen" ? "a diagnosis seen in training, from other articles" : "a diagnosis never seen in training"}). Article: "${current.title}"`;
+    await runSearch();
+  } catch (error) { $("status").textContent = error.message; $("status").className = "error"; }
+}
+
+async function runSearch() {
+  const story = $("story").value.trim();
+  if (!story) return;
+  $("status").className = "muted";
+  $("status").textContent = "Searching…";
+  try {
+    const out = await getJson("/retrieval/search", { method: "POST", headers: { "content-type": "application/json" },
+                              body: JSON.stringify({ story, dx: current ? current.dx : "" }) });
+    const columns = $("columns");
+    columns.replaceChildren();
+    for (const [name, system] of Object.entries(out)) {
+      const column = el("div", undefined, "column");
+      column.append(el("h3", NAMES[name] || name));
+      if (current) column.append(el("div", system.first_same_diagnosis_rank
+        ? `First case with the same diagnosis: rank ${system.first_same_diagnosis_rank}` : "No case with the same diagnosis in the index", "dx"));
+      const list = el("ol");
+      for (const r of system.results) {
+        const item = el("li", undefined, r.same_diagnosis ? "same" : "");
+        const link = el("a", r.title);
+        if (r.url.startsWith("https://")) { link.href = r.url; link.target = "_blank"; link.rel = "noopener"; }
+        item.append(link);
+        if (r.same_diagnosis) item.append(el("span", "same diagnosis", "tag"));
+        item.append(el("div", "Labeled: " + r.diagnosis, "dx"));
+        list.append(item);
+      }
+      column.append(list);
+      columns.append(column);
+    }
+    $("status").textContent = "";
+  } catch (error) { $("status").textContent = error.message; $("status").className = "error"; }
+}
+
+$("load").onclick = () => { number = START; loadExample(); };
+$("next").onclick = () => { number += 1; loadExample(); };
+$("condition").onchange = () => { if (current) loadExample(); };
+$("story").oninput = () => { current = null; $("truth").hidden = true; };  // edited text is no longer the held-out case
+$("search").onclick = runSearch;
+showResults();
+</script>
+</body>
+</html>

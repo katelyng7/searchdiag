@@ -1,0 +1,42 @@
+{
+  "easy": [
+    "The patient sprained an ankle playing football two years ago and it healed fully.",
+    "The patient got new reading glasses last month.",
+    "The patient broke a wrist in childhood after falling from a bicycle.",
+    "The patient recently moved to a new apartment.",
+    "The patient had wisdom teeth removed several years ago without complications.",
+    "The patient adopted a dog a few months ago.",
+    "The patient had a mild sunburn after a beach holiday last summer.",
+    "The patient works in an office and commutes by train.",
+    "A sibling was treated for a broken arm last year.",
+    "The patient started a new job three months ago.",
+    "The patient had an ingrown toenail treated by a podiatrist last year.",
+    "The patient cut a finger while cooking some weeks ago and it healed without stitches."
+  ],
+  "plausible": [
+    "The patient has had well-controlled high blood pressure for several years.",
+    "The patient has mild seasonal allergies each spring.",
+    "The patient has a long history of acid reflux.",
+    "The patient has had occasional tension headaches for years.",
+    "The patient was told some years ago that cholesterol was slightly high.",
+    "The patient has mild osteoarthritis of both knees.",
+    "The patient has had mild asthma since childhood, with no recent attacks.",
+    "The patient has had low back pain on and off for several years.",
+    "A routine blood test last year showed a slightly low vitamin D level.",
+    "Alanine aminotransferase was mildly raised on a previous routine check and normal on repeat.",
+    "A small simple cyst was noted in the left kidney on an earlier ultrasound.",
+    "Fasting glucose was at the upper limit of normal at the last annual check.",
+    "Mean corpuscular volume was slightly low on an old blood count.",
+    "A previous chest radiograph showed a small calcified nodule that had not changed over time.",
+    "Thyroid stimulating hormone was borderline high once and normal when rechecked.",
+    "Uric acid was slightly above the reference range at a routine check.",
+    "The patient takes a daily multivitamin.",
+    "The patient takes loratadine during the pollen season.",
+    "The patient takes ibuprofen occasionally for muscle aches.",
+    "The patient takes omeprazole most mornings.",
+    "The patient has taken atorvastatin for several years.",
+    "The patient uses a melatonin supplement to sleep.",
+    "The patient takes a vitamin D supplement in winter.",
+    "The patient uses lubricating eye drops for dry eyes."
+  ]
+}

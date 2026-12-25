@@ -1,0 +1,132 @@
+{
+ "candidates": [
+  {
+   "diagnosis": "Acute intermittent porphyria",
+   "proposed_id": "c1",
+   "supporting": [
+    "Severe recurrent diffuse abdominal pain with vomiting and constipation, with normal CT scans and normal lipase between attacks.",
+    "Episodic autonomic surges during attacks with hypertension around 170/105 and tachycardia in the 120s, normal between attacks.",
+    "Neuropsychiatric symptoms during attacks: confusion, agitation, and visual hallucinations, with full return to baseline afterward.",
+    "Motor/sensory complaints with leg weakness and tingling.",
+    "Dark tea-colored urine after standing.",
+    "Classic precipitants: a new birth control pill and a crash diet, plus a prior attack after sulfa antibiotics."
+   ],
+   "against": [
+    "No documented urine porphobilinogen, delta-ALA, or porphyrin fractionation yet.",
+    "No family history is available because she was adopted.",
+    "The reported weakness is not yet clearly progressive or objectively localized as a motor neuropathy."
+   ],
+   "next_questions": [
+    "Obtain spot urine porphobilinogen and delta-ALA during an attack, protected from light.",
+    "Review all recent drugs and hormones, especially estrogen-containing contraception, sulfonamides, and fasting/low-calorie dieting.",
+    "Ask about prior similar dark urine, neuropathic pain, or psychiatric symptoms during attacks.",
+    "Check serum sodium, magnesium, and urine osmolality during attacks for associated SIADH.",
+    "If biochemical testing is positive, send HMBS genetic testing and counsel on trigger avoidance."
+   ],
+   "cases": [
+    {
+     "id": "7650118-1",
+     "quote": "An 18-year-old Caucasian woman was admitted to our medical department with abdominal pain, vomiting and loss of weight.",
+     "confirming_test": "urine porphyrins",
+     "test_quote": "Considering the differential diagnosis of acute tetraparesis, we checked the urine for porphyrins and found high concentrations of delta-aminolevulinic-acid and porphobilinogen."
+    }
+   ]
+  },
+  {
+   "diagnosis": "Other acute hepatic porphyria",
+   "proposed_id": "c2",
+   "supporting": [
+    "Acute neurovisceral attacks with diffuse abdominal pain, vomiting, constipation, hypertension, tachycardia, confusion, hallucinations, and limb symptoms fit the acute hepatic porphyria spectrum.",
+    "Symptoms are precipitated by hormonal therapy and fasting, both classic porphyria triggers.",
+    "Tea-colored urine is compatible with porphyrinuria."
+   ],
+   "against": [
+    "No cutaneous photosensitivity or blistering is reported, which would raise concern for variegate porphyria or hereditary coproporphyria.",
+    "No porphyrin studies have yet been done to distinguish the specific acute hepatic porphyria subtype.",
+    "The clinical picture is more suggestive of acute intermittent porphyria than a less specific 'other' acute hepatic porphyria label."
+   ],
+   "next_questions": [
+    "Order urine porphobilinogen, delta-ALA, and porphyrin fractionation during symptoms.",
+    "Check plasma fluorescence emission scan and fecal porphyrins to distinguish variegate porphyria or hereditary coproporphyria.",
+    "Ask specifically about blistering, photosensitivity, and residual skin fragility.",
+    "Review precipitating medications and fasting history."
+   ],
+   "cases": [
+    {
+     "id": "3836393-1",
+     "quote": "At the age of 45 years, she had nausea, vomiting, abdominal pain without rebound tenderness and clonic convulsions.",
+     "confirming_test": "urinary porphyrins",
+     "test_quote": "At the age of 40 years, evaluation of the urinary excretion of porphyrin metabolites showed that daily \u2202 aminolevulinic acid (ALA) excretion was 1.68 mg/dL (normal range: <0.5 mg/dL), while the daily excretion of porphobilinogen (PBG) was 1.42 mg (normal range: <0.8 mg) and coproporphyrin was 0.274 mg (normal range: <0.10 mg)."
+    }
+   ]
+  },
+  {
+   "diagnosis": "Pheochromocytoma",
+   "proposed_id": "c4",
+   "supporting": [
+    "Paroxysmal hypertension and tachycardia during attacks could fit catecholamine surges.",
+    "Agitation and confusion can occasionally accompany catecholamine excess.",
+    "Abdominal pain and constipation may occur in pheochromocytoma."
+   ],
+   "against": [
+    "The presentation is dominated by severe abdominal crises, constipation, and neuropsychiatric symptoms rather than classic episodic headache, sweating, and palpitations.",
+    "Hyponatremia and tea-colored urine are not well explained by pheochromocytoma.",
+    "New oral contraceptive use and sulfa exposure are much more typical porphyria triggers than pheochromocytoma triggers."
+   ],
+   "next_questions": [
+    "Ask about headaches, diaphoresis, tremor, panic spells, weight loss, and family history of endocrine tumors.",
+    "Check plasma free metanephrines or 24-hour urine fractionated metanephrines.",
+    "Look for an adrenal mass with dedicated imaging if biochemistry is positive.",
+    "Review blood pressure pattern outside attacks."
+   ],
+   "cases": []
+  },
+  {
+   "diagnosis": "Lead poisoning",
+   "proposed_id": "c3",
+   "supporting": [
+    "Abdominal pain, vomiting, constipation, and limb tingling/weakness can occur with lead toxicity.",
+    "Neuropsychiatric symptoms may also occur in lead poisoning."
+   ],
+   "against": [
+    "No lead exposure history is provided.",
+    "The episodic attacks with marked hypertension/tachycardia and dark urine are not typical for lead poisoning.",
+    "Hyponatremia and symptom precipitation by estrogen therapy or fasting are not explained well by lead toxicity.",
+    "No anemia, basophilic stippling, or other hematologic clues are reported in this patient."
+   ],
+   "next_questions": [
+    "Ask about occupational, hobby, imported remedy, pottery, ammunition, or contaminated cosmetic exposure.",
+    "Check CBC with smear for anemia and basophilic stippling, blood lead level, zinc protoporphyrin, and delta-ALA.",
+    "Review renal function and peripheral neuropathy symptoms more closely."
+   ],
+   "cases": []
+  },
+  {
+   "diagnosis": "Guillain-Barr\u00e9 syndrome",
+   "proposed_id": "c5",
+   "supporting": [
+    "Leg weakness and tingling are symptoms that can be seen in Guillain-Barr\u00e9 syndrome.",
+    "Autonomic instability can cause blood pressure and heart rate swings."
+   ],
+   "against": [
+    "The dominant problem is recurrent severe abdominal pain with vomiting and constipation, which is not typical for Guillain-Barr\u00e9 syndrome.",
+    "The neurologic symptoms are intermittent and attack-related rather than a progressive ascending weakness pattern.",
+    "There is hallucination/confusion during attacks and tea-colored urine, neither of which is explained by Guillain-Barr\u00e9 syndrome.",
+    "No areflexia, cranial nerve involvement, or clear objective progressive weakness is described."
+   ],
+   "next_questions": [
+    "Perform a detailed neurologic exam focusing on reflexes, strength, cranial nerves, and sensory level.",
+    "If concern remains, obtain nerve conduction studies and CSF protein/cell count.",
+    "Ask about a recent respiratory or diarrheal illness preceding any weakness episode."
+   ],
+   "cases": [
+    {
+     "id": "3021938-2",
+     "quote": "An 18-year-old female was admitted with progressive weakness of limbs of 6 days duration.",
+     "confirming_test": "nerve conduction study",
+     "test_quote": "Nerve conduction study [] showed features suggestive of acute pure motor axonopathic variant of GBS."
+    }
+   ]
+  }
+ ]
+}

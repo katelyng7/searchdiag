@@ -1,0 +1,2218 @@
+{
+ "date": "2026-12-25",
+ "what": "retrieval only, no LLM",
+ "base_embedder": "BAAI/bge-small-en-v1.5",
+ "data": {
+  "mondo_release": "releases/2026-12-01",
+  "patients": 167034,
+  "labeled_cases": 32005,
+  "diagnoses": 2228,
+  "unseen_diagnoses": 334,
+  "index_documents": 31830,
+  "index_documents_of_unseen_diagnoses": 4449,
+  "test_queries": {
+   "unseen": 50,
+   "seen": 100
+  },
+  "training_queries_prepared": 3000,
+  "training_variants": {
+   "clean": 1452,
+   "noisy": 1548
+  }
+ },
+ "docs_hash": "e673efd7",
+ "trained": {},
+ "rows": [
+  {
+   "set": "seen",
+   "condition": "clean",
+   "system": "bm25",
+   "n": 100,
+   "hit@1": 0.12,
+   "hit@5": 0.23,
+   "hit@10": 0.31,
+   "mrr": 0.18144938983982514
+  },
+  {
+   "set": "seen",
+   "condition": "clean",
+   "system": "base",
+   "n": 100,
+   "hit@1": 0.07,
+   "hit@5": 0.21,
+   "hit@10": 0.24,
+   "mrr": 0.1382558405027196
+  },
+  {
+   "set": "seen",
+   "condition": "noisy",
+   "system": "bm25",
+   "n": 100,
+   "hit@1": 0.14,
+   "hit@5": 0.24,
+   "hit@10": 0.31,
+   "mrr": 0.2042898498737
+  },
+  {
+   "set": "seen",
+   "condition": "noisy",
+   "system": "base",
+   "n": 100,
+   "hit@1": 0.06,
+   "hit@5": 0.15,
+   "hit@10": 0.24,
+   "mrr": 0.11428160803670079
+  },
+  {
+   "set": "unseen",
+   "condition": "clean",
+   "system": "bm25",
+   "n": 50,
+   "hit@1": 0.14,
+   "hit@5": 0.24,
+   "hit@10": 0.34,
+   "mrr": 0.1954170377707873
+  },
+  {
+   "set": "unseen",
+   "condition": "clean",
+   "system": "base",
+   "n": 50,
+   "hit@1": 0.06,
+   "hit@5": 0.24,
+   "hit@10": 0.28,
+   "mrr": 0.147306725446488
+  },
+  {
+   "set": "unseen",
+   "condition": "noisy",
+   "system": "bm25",
+   "n": 50,
+   "hit@1": 0.12,
+   "hit@5": 0.24,
+   "hit@10": 0.3,
+   "mrr": 0.18849599156664645
+  },
+  {
+   "set": "unseen",
+   "condition": "noisy",
+   "system": "base",
+   "n": 50,
+   "hit@1": 0.08,
+   "hit@5": 0.14,
+   "hit@10": 0.2,
+   "mrr": 0.1179454569102937
+  }
+ ],
+ "bootstrap": [],
+ "bootstrap_resamples": 10000,
+ "seed": 0,
+ "queries": [
+  {
+   "uid": "3748406-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3521408-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4654730-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2934725-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3354796-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6124468-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3944943-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5586089-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5339993-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2765188-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7534061-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5260605-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7321734-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4349016-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6015928-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4041897-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4719265-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6219343-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5162415-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7544958-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4320939-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5567122-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4868808-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7732586-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5726670-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3666329-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4500618-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4274457-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5237738-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6650181-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5845586-6",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5820870-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6303969-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7199314-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3016164-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4759899-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2671768-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3828480-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6157094-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4299791-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6736227-2",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7983232-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8695659-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8315786-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4515502-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4821150-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3579059-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3876011-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7368762-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5523953-1",
+   "set": "unseen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6084563-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8411099-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2259368-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4247509-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7364425-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3722906-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3895049-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5093278-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6050447-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8143811-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4083724-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4989571-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6549484-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5519319-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3294113-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5833191-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7850461-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3825217-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6389595-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8411970-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4884868-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7201455-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4728599-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8310905-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3470847-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4989575-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8585515-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5640389-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2779313-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6745387-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3150679-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7782112-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7466011-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4572041-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4738507-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3230025-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7490430-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7140360-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7520398-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3928752-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4944633-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8330675-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5461825-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7568109-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4274136-2",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5602487-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8677941-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7301656-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8678100-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7416384-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2377251-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4044411-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3961448-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6590862-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5442869-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2769338-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4914515-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5650222-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4556184-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6327125-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4661956-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3270556-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6792067-3",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5734472-2",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4201107-2",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7989468-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6787942-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3680900-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8359534-3",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5871860-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5494800-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3014785-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4138642-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5393018-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8415076-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7063221-8",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6919528-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7903663-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6421597-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5611527-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4560309-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3409990-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3644836-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7149416-2",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8570371-4",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "5499888-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4137535-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7220528-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2908818-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6996609-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6425890-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "8326419-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "6976720-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3997690-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3821438-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "7160468-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "2803477-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4197510-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "4837810-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3446187-1",
+   "set": "seen",
+   "condition": "clean"
+  },
+  {
+   "uid": "3748406-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3521408-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4654730-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2934725-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3354796-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6124468-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3944943-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5586089-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5339993-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2765188-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7534061-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5260605-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7321734-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4349016-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6015928-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4041897-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4719265-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6219343-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5162415-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7544958-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4320939-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5567122-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4868808-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7732586-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5726670-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3666329-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4500618-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4274457-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5237738-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6650181-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5845586-6",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5820870-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6303969-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7199314-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3016164-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4759899-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2671768-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3828480-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6157094-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4299791-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6736227-2",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7983232-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8695659-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8315786-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4515502-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4821150-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3579059-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3876011-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7368762-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5523953-1",
+   "set": "unseen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6084563-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8411099-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2259368-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4247509-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7364425-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3722906-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3895049-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5093278-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6050447-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8143811-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4083724-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4989571-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6549484-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5519319-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3294113-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5833191-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7850461-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3825217-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6389595-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8411970-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4884868-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7201455-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4728599-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8310905-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3470847-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4989575-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8585515-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5640389-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2779313-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6745387-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3150679-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7782112-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7466011-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4572041-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4738507-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3230025-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7490430-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7140360-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7520398-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3928752-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4944633-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8330675-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5461825-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7568109-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4274136-2",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5602487-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8677941-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7301656-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8678100-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7416384-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2377251-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4044411-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3961448-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6590862-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5442869-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2769338-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4914515-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5650222-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4556184-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6327125-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4661956-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3270556-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6792067-3",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5734472-2",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4201107-2",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7989468-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6787942-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3680900-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8359534-3",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5871860-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5494800-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3014785-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4138642-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5393018-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8415076-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7063221-8",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6919528-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7903663-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6421597-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5611527-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4560309-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3409990-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3644836-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7149416-2",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8570371-4",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "5499888-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4137535-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7220528-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2908818-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6996609-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6425890-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "8326419-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "6976720-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3997690-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3821438-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "7160468-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "2803477-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4197510-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "4837810-1",
+   "set": "seen",
+   "condition": "noisy"
+  },
+  {
+   "uid": "3446187-1",
+   "set": "seen",
+   "condition": "noisy"
+  }
+ ],
+ "ranks": {
+  "bm25": [
+   17892,
+   1772,
+   31,
+   3479,
+   17,
+   9,
+   1,
+   19,
+   1125,
+   1,
+   6,
+   199,
+   8142,
+   4,
+   1,
+   169,
+   253,
+   12,
+   3,
+   12,
+   8586,
+   64,
+   2366,
+   997,
+   1,
+   3,
+   31,
+   49,
+   1439,
+   891,
+   71,
+   12,
+   3,
+   10,
+   899,
+   1,
+   13,
+   1067,
+   88,
+   10,
+   55,
+   7,
+   51,
+   438,
+   138,
+   74,
+   359,
+   4,
+   1,
+   1,
+   338,
+   211,
+   6,
+   98,
+   12,
+   44,
+   130,
+   3,
+   2,
+   4226,
+   17,
+   412,
+   95,
+   5,
+   35,
+   155,
+   1,
+   19,
+   6,
+   1,
+   146,
+   1,
+   232,
+   14472,
+   190,
+   1588,
+   3,
+   902,
+   28,
+   7,
+   1,
+   174,
+   2,
+   1,
+   448,
+   215,
+   410,
+   1,
+   41,
+   14117,
+   69,
+   1,
+   267,
+   172,
+   336,
+   14532,
+   1,
+   487,
+   703,
+   1383,
+   36,
+   837,
+   41,
+   24,
+   6,
+   41,
+   30,
+   1,
+   32,
+   3784,
+   225,
+   31,
+   570,
+   4266,
+   6,
+   763,
+   165,
+   3613,
+   257,
+   153,
+   98,
+   7,
+   3233,
+   401,
+   287,
+   100,
+   4,
+   8,
+   3,
+   1588,
+   3054,
+   3,
+   3,
+   42,
+   153,
+   1,
+   32,
+   2,
+   1,
+   586,
+   2,
+   1509,
+   3413,
+   5590,
+   48,
+   4365,
+   7,
+   1,
+   34,
+   117,
+   27393,
+   1038,
+   20,
+   3903,
+   20,
+   24,
+   1,
+   21,
+   2972,
+   1,
+   13,
+   751,
+   9144,
+   2,
+   2,
+   141,
+   232,
+   12,
+   4,
+   13,
+   9766,
+   182,
+   2330,
+   997,
+   1,
+   2,
+   93,
+   249,
+   1961,
+   597,
+   17,
+   10,
+   4,
+   11,
+   1401,
+   1,
+   6,
+   230,
+   141,
+   15,
+   50,
+   7,
+   129,
+   383,
+   91,
+   45,
+   121,
+   4,
+   1,
+   1,
+   322,
+   177,
+   9,
+   104,
+   12,
+   13,
+   158,
+   2,
+   1,
+   3286,
+   15,
+   317,
+   2027,
+   3,
+   39,
+   179,
+   1,
+   51,
+   6,
+   1,
+   117,
+   3,
+   206,
+   9785,
+   109,
+   4788,
+   1,
+   1546,
+   6,
+   6,
+   1,
+   197,
+   2,
+   1,
+   555,
+   343,
+   9764,
+   1,
+   525,
+   18011,
+   55,
+   1,
+   3376,
+   215,
+   235,
+   7831,
+   1,
+   469,
+   269,
+   1054,
+   85,
+   1090,
+   201,
+   19,
+   1,
+   53,
+   30,
+   2,
+   34,
+   3784,
+   200,
+   67,
+   1487,
+   4342,
+   20,
+   1481,
+   224,
+   12812,
+   179,
+   837,
+   888,
+   7,
+   1488,
+   281,
+   20,
+   10,
+   2,
+   7,
+   3,
+   1814,
+   2136,
+   2,
+   1,
+   44,
+   233,
+   1,
+   76,
+   2,
+   1,
+   1763,
+   2,
+   11,
+   3155,
+   7443,
+   63,
+   3757,
+   13,
+   1,
+   27,
+   404
+  ],
+  "base": [
+   7282,
+   308,
+   27,
+   7496,
+   7,
+   101,
+   1,
+   4,
+   8878,
+   2,
+   93,
+   256,
+   3019,
+   109,
+   2,
+   83,
+   417,
+   2,
+   2,
+   1,
+   2243,
+   23,
+   8415,
+   237,
+   1,
+   4,
+   65,
+   54,
+   2074,
+   11,
+   17,
+   11,
+   38,
+   133,
+   1702,
+   2,
+   57,
+   59,
+   226,
+   61,
+   3,
+   5,
+   64,
+   36,
+   1758,
+   47,
+   1708,
+   85,
+   107,
+   10,
+   20,
+   1540,
+   192,
+   23,
+   16,
+   5,
+   106,
+   222,
+   28,
+   2734,
+   110,
+   374,
+   14,
+   2,
+   12,
+   117,
+   1,
+   4,
+   2,
+   1,
+   199,
+   151,
+   483,
+   12949,
+   159,
+   4395,
+   28,
+   1270,
+   5,
+   5,
+   2,
+   59,
+   3,
+   2,
+   444,
+   99,
+   166,
+   23,
+   4,
+   3728,
+   1471,
+   6,
+   1294,
+   38,
+   16,
+   775,
+   1,
+   103,
+   857,
+   1120,
+   227,
+   747,
+   24,
+   66,
+   523,
+   1,
+   282,
+   11,
+   15,
+   6462,
+   112,
+   38,
+   182,
+   5963,
+   40,
+   763,
+   154,
+   1519,
+   240,
+   136,
+   62,
+   43,
+   142,
+   94,
+   13,
+   77,
+   108,
+   6,
+   34,
+   224,
+   1200,
+   18,
+   379,
+   3,
+   527,
+   2,
+   27,
+   23,
+   1,
+   717,
+   3,
+   1238,
+   1004,
+   195,
+   1,
+   4280,
+   9,
+   1,
+   2,
+   308,
+   4016,
+   488,
+   143,
+   8484,
+   36,
+   61,
+   1,
+   8,
+   4707,
+   29,
+   132,
+   941,
+   2945,
+   89,
+   3,
+   84,
+   526,
+   2,
+   73,
+   1,
+   8219,
+   54,
+   6179,
+   405,
+   1,
+   10,
+   52,
+   189,
+   527,
+   134,
+   10,
+   5,
+   14,
+   162,
+   2495,
+   1,
+   69,
+   361,
+   115,
+   492,
+   17,
+   11,
+   30,
+   498,
+   392,
+   61,
+   2029,
+   233,
+   279,
+   34,
+   10,
+   382,
+   186,
+   17,
+   42,
+   4,
+   141,
+   1,
+   37,
+   1310,
+   100,
+   1252,
+   2032,
+   12,
+   11,
+   29,
+   1,
+   121,
+   2,
+   1,
+   271,
+   61,
+   978,
+   10481,
+   38,
+   7714,
+   9,
+   2145,
+   6,
+   4,
+   7,
+   39,
+   3,
+   14,
+   552,
+   1121,
+   2106,
+   163,
+   7,
+   3183,
+   536,
+   4,
+   2174,
+   52,
+   6,
+   784,
+   1,
+   96,
+   326,
+   991,
+   33,
+   7371,
+   100,
+   60,
+   219,
+   6,
+   493,
+   37,
+   8,
+   1190,
+   118,
+   77,
+   112,
+   1451,
+   333,
+   739,
+   38,
+   6324,
+   41,
+   848,
+   108,
+   58,
+   23,
+   142,
+   36,
+   176,
+   131,
+   11,
+   40,
+   459,
+   1401,
+   281,
+   457,
+   14,
+   1155,
+   6,
+   33,
+   5,
+   4,
+   1525,
+   2,
+   4186,
+   348,
+   929,
+   1,
+   1506,
+   36,
+   2,
+   1,
+   355
+  ]
+ }
+}
